@@ -1,0 +1,148 @@
+## Realtime Pair Programming — Frontend (React + TypeScript + Vite)
+
+This is the frontend UI for the Realtime Pair Programming prototype.
+It provides a minimal collaborative code editor where two users can edit code in the same room and see updates instantly.
+
+
+## Features
+ 1. Create / Connect Rooms
+
+Create a new room via HTTP (POST /rooms)
+
+Join existing rooms using WebSocket
+
+Auto-sync code to all connected clients
+
+ 2. Realtime Text Editor
+
+Every user sees LIVE updates
+
+Uses “full snapshot” syncing (simple prototype model)
+
+ 3. Mock Autocomplete
+
+When user pauses typing, frontend calls backend:
+
+POST /autocomplete
+
+Backend returns a fake suggestion like "pass"
+(You can replace it with real AI model later)
+
+ 4. Activity Log
+
+Shows:
+
+WebSocket connection status
+
+Messages received
+
+Updates sent
+
+Autocomplete responses
+
+UI is intentionally simple and clean for demo purposes.
+
+ ##                  Tech Stack
+Part	                                      Technology
+UI Framework	                               React 18
+Language	                                  TypeScript
+Build Tool	                                     Vite
+Realtime	                        WebSocket (native browser API)
+Autocomplete	                         FastAPI backend call
+
+
+## Folder Structure
+fontend/
+  ├── index.html
+  ├── package.json
+  ├── tsconfig.json
+  ├── src/
+  │   ├── App.tsx
+  │   ├── config.ts
+  │   └── main.tsx
+
+
+ Configuration
+
+Open:
+
+src/config.ts
+
+
+Make sure it contains:
+
+export const API_BASE = "http://127.0.0.1:8000";
+export const WS_BASE = "ws://127.0.0.1:8000/ws";
+
+
+This connects frontend to backend on localhost.
+
+## How to Run
+Step 1 — Install dependencies
+cd fontend
+npm install
+
+Step 2 — Start frontend
+npm run dev
+
+Frontend will open at:
+
+ http://localhost:5173
+
+ End-to-End Testing (With Backend)
+1️ Start backend:
+uvicorn app.main:app --reload --port 8000
+
+2️ Open two browser tabs:
+http://localhost:5173
+
+3️ In Tab A:
+
+ Click Create Room
+ Click Connect to Current Room
+
+4️ In Tab B:
+
+ Enter same Room ID
+ Click Connect to Current Room
+
+5️ Test realtime sync:
+
+Type code in Tab A → Should instantly appear in Tab B
+
+Type code in Tab B → Should appear in Tab A
+
+6️ Test autocomplete:
+
+Type:
+
+def test():
+
+
+Wait 1 second
+ Activity log should show:
+
+Autocomplete: {"suggestion":"pass", ... }
+
+## Limitations (Intentional for Prototype)
+
+No Monaco Editor (using simple <textarea>)
+
+No authentication
+
+No per-character diff — sends whole code snapshot
+
+Autocomplete is mocked (static suggestion)
+
+## Future Enhancements
+
+Replace textarea with Monaco Editor
+
+Add CRDT/OT for real multi-user collaboration
+
+Integrate AI-based autocomplete model
+
+Add user cursors, highlighting, themes
+
+Persist code in database.
+
